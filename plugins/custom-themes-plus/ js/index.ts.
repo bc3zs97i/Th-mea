@@ -1,0 +1,78 @@
+
+/// <reference types="@revenge-mod/types" />
+/// <reference types="@revenge-mod/themes-api" />
+
+import { plugin } from "@revenge-mod/plugins";
+
+const presets = [
+  {
+    id: "midnight",
+    name: "Midnight Blue",
+    colors: {
+      semantic: {
+        dark: {
+          TEXT_DEFAULT: "#EAF3FF",
+          TEXT_MUTED: "#A9BED8",
+          HEADER_PRIMARY: "#FFFFFF",
+          HEADER_SECONDARY: "#A9BED8",
+          BACKGROUND_BASE_LOWEST: "#071426",
+          BACKGROUND_BASE_LOW: "#0B1D35",
+          BACKGROUND_BASE: "#102744"
+        }
+      },
+      raw: { BRAND_500: "#398BFF" }
+    }
+  },
+  {
+    id: "pink",
+    name: "Soft Pink",
+    colors: {
+      semantic: {
+        dark: {
+          TEXT_DEFAULT: "#FFF0F6",
+          TEXT_MUTED: "#E5B9CC",
+          HEADER_PRIMARY: "#FFFFFF",
+          HEADER_SECONDARY: "#E5B9CC",
+          BACKGROUND_BASE_LOWEST: "#21131B",
+          BACKGROUND_BASE_LOW: "#301B27",
+          BACKGROUND_BASE: "#402334"
+        }
+      },
+      raw: { BRAND_500: "#F08AB7" }
+    }
+  },
+  {
+    id: "emerald",
+    name: "Emerald",
+    colors: {
+      semantic: {
+        dark: {
+          TEXT_DEFAULT: "#E8FFF5",
+          TEXT_MUTED: "#A8D9C5",
+          HEADER_PRIMARY: "#FFFFFF",
+          HEADER_SECONDARY: "#A8D9C5",
+          BACKGROUND_BASE_LOWEST: "#071A15",
+          BACKGROUND_BASE_LOW: "#0D2921",
+          BACKGROUND_BASE: "#12382D"
+        }
+      },
+      raw: { BRAND_500: "#26B889" }
+    }
+  }
+];
+
+export default plugin({
+  preInit({ themes }) {
+    themes.registerGroup("custom-themes-plus", {
+      name: "Custom Themes+",
+      description: "Thèmes personnalisés"
+    });
+
+    for (const preset of presets) {
+      themes.registerTheme("custom-themes-plus", preset.id, {
+        name: preset.name,
+        getColors: () => preset.colors
+      });
+    }
+  }
+});
