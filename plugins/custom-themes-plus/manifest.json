@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "com.chatgpt.custom-themes-plus",
+  "name": "Custom Themes+",
+  "author": "ChatGPT",
+  "description": "Thèmes personnalisés avec images, GIF et couleurs.",
+  "version": "0.1.0",
+  "dependencies": {
+    "revenge.api": {
+      "version": ">=1 <2"
+    },
+    "discord": {
+      "version": "*"
+    },
+    "revenge.api.themes": {}
+  },
+  "dist": {
+    "script": "index.js"
+  }
+}
